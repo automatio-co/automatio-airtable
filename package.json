@@ -1,0 +1,10 @@
+{
+  "name": "automatio-airtable",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automatio script for the Airtable Scripting extension",
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai>",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
