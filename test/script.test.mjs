@@ -57,11 +57,16 @@ async function run({ table, settings }, { key = GOOD_KEY, button = "run" } = {})
   const input = {
     config,
     buttonsAsync: async () => button,
-    textAsync: async () => key,
+    // Airtable keeps an answered question on the screen, the typed text included.
+    textAsync: async () => {
+      said.push(`typed: ${key}`);
+      return key;
+    },
   };
   const output = {
     markdown: (text) => said.push(text),
     table: (list) => said.push(JSON.stringify(list)),
+    clear: async () => said.splice(0),
   };
   const remoteFetchAsync = (url, options) =>
     fetch(url.replace("https://automatio.ai", api.base), options);
@@ -74,6 +79,7 @@ async function run({ table, settings }, { key = GOOD_KEY, button = "run" } = {})
   );
   await script(input, output, remoteFetchAsync, fastTimeout, FastDate);
   assert.equal(JSON.stringify(table.writes).includes(key || "no key"), false, "the key is never written");
+  assert.equal(said.join("\n").includes(key || "no key"), false, "the key does not stay on the screen");
   return said.join("\n");
 }
 

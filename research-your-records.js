@@ -355,6 +355,9 @@ async function main() {
       `Paste your Automatio API key (it starts with aut_ and is not saved). Make one at ${KEYS_PAGE}`
     )
   ).trim();
+  // Airtable leaves the typed key readable on the screen until the output is cleared.
+  await output.clear();
+  output.markdown("# Automatio: research your records");
   if (!key) {
     output.markdown("The script needs an API key. Nothing was sent.");
     return;

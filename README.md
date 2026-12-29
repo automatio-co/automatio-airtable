@@ -10,7 +10,7 @@ It shows how many records it will take and what that costs before it sends anyth
 
 **It never pays twice for a record.** The task's own key is saved in the record before the start. If the script is closed or the connection breaks, the next run finds the same task and only reads its answer.
 
-**The API key** is asked for at every run and never saved. Airtable has no private place for a key in this extension: script settings are shared with everyone in the base. Make a key at https://automatio.ai/integrations?tab=api-keys.
+**The API key** is asked for at every run, taken off the screen once you gave it, and never saved. Airtable has no private place for a key in this extension: script settings are shared with everyone in the base. Make a key at https://automatio.ai/integrations?tab=api-keys.
 
 ## Use it
 
