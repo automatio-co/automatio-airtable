@@ -105,7 +105,7 @@ describe("tasks", () => {
     await run(base);
     assert.deepEqual(base.table.records.map((one) => one.cells.answer), ["All done.", "old", "", "All done."]);
     assert.equal(api.tasks.length, 2);
-    assert.equal(api.tasks[0].goal, "Find what this company sells.\n\nsource: Acme");
+    assert.match(api.tasks[0].goal, /^Find what this company sells\.\n\nsource: Acme\n\n.*=== TEXT ===/);
   });
 
   it("a slow task ends in time, and the next run picks it up without paying again", async () => {

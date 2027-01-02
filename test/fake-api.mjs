@@ -165,7 +165,7 @@ export class FakeApi {
         body: {
           jobId: id,
           status: done ? "completed" : "running",
-          result: done ? "All done." : null,
+          result: done ? "I have the facts. Here is the text:\n\n=== TEXT ===\n\nAll done." : null,
           creditsSpent: 12,
         },
       };

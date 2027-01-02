@@ -177,6 +177,14 @@ function checkFields() {
  * key is saved in the record BEFORE the start, so a script that is closed or loses
  * the connection never pays for the same record twice.
  */
+/** An agent can begin with a remark about its work. The line separates that from the text. */
+const LINE = /^[ \t*`]*={3,}[ \t]*TEXT[ \t]*={3,}[ \t*`]*$/im;
+function textOnly(answer) {
+  const line = LINE.exec(answer);
+  if (!line) return answer.trim();
+  return answer.slice(line.index + line[0].length).trim() || answer.slice(0, line.index).trim();
+}
+
 async function openTask(key, record) {
   const { table, source, taskId, instruction } = settings;
   const saved = record.getCellValueAsString(taskId.id).trim();
@@ -188,7 +196,7 @@ async function openTask(key, record) {
     await table.updateRecordAsync(record.id, { [taskId.id]: STARTING + onceKey });
   }
   const payload = {
-    goal: `${instruction.trim()}\n\n${source.name}: ${record.getCellValueAsString(source.id).trim()}`,
+    goal: `${instruction.trim()}\n\n${source.name}: ${record.getCellValueAsString(source.id).trim()}\n\nWrite a line that holds only === TEXT === directly before the finished text. What stands above that line is not stored.`,
     idempotencyKey: onceKey,
   };
   let started;
@@ -243,7 +251,7 @@ async function runTasks(key, records) {
       }
       if (task.status === "completed") {
         const text =
-          typeof task.result === "string" ? task.result : JSON.stringify(task.result ?? "");
+          typeof task.result === "string" ? textOnly(task.result) : JSON.stringify(task.result ?? "");
         await table.updateRecordAsync(record.id, {
           [answer.id]: cut(text || "The agent finished without a text."),
         });
